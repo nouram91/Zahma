@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FBF8F3" />
+    <title>زحمة — حالة طلبك</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="brand" aria-label="زحمة">
+        <span class="brand-mark" aria-hidden="true">ز</span>
+        <span class="brand-name">زحمة</span>
+      </header>
+
+      <section id="card" class="card" aria-live="polite">
+        <div id="loading-view" class="state-view">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="state-title">جاري جلب حالة طلبك...</p>
+          <p class="state-subtitle">لحظات بس</p>
+        </div>
+
+        <div id="order-view" class="state-view hidden">
+          <p class="order-label">رقم طلبك</p>
+          <div id="order-number" class="order-number">—</div>
+
+          <div id="status-badge" class="status-badge">
+            <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">قيد التحضير</span>
+          </div>
+
+          <p id="status-message" class="status-message"></p>
+
+          <ol class="stepper" aria-label="مراحل الطلب">
+            <li id="step-preparing" class="step">
+              <span class="step-circle" aria-hidden="true">1</span>
+              <span class="step-label">قيد التحضير</span>
+            </li>
+            <li id="step-ready" class="step">
+              <span class="step-circle" aria-hidden="true">2</span>
+              <span class="step-label">جاهز</span>
+            </li>
+            <li id="step-delivered" class="step">
+              <span class="step-circle" aria-hidden="true">3</span>
+              <span class="step-label">تم التسليم</span>
+            </li>
+          </ol>
+
+          <div id="connection-warning" class="inline-warning hidden" role="status">
+            انقطع الاتصال مؤقتاً — بنحاول نحدّث تلقائياً.
+          </div>
+
+          <div class="meta-row">
+            <span id="live-indicator" class="live-indicator">
+              <span class="live-dot" aria-hidden="true"></span>
+              يتحدث تلقائياً
+            </span>
+            <span id="last-updated" class="last-updated"></span>
+          </div>
+
+          <button id="refresh-btn" type="button" class="refresh-btn">
+            تحديث الآن
+          </button>
+        </div>
+
+        <div id="error-view" class="state-view hidden" role="alert">
+          <div class="error-icon" aria-hidden="true">!</div>
+          <h1 id="error-title" class="state-title">تعذّر عرض الطلب</h1>
+          <p id="error-message" class="state-subtitle"></p>
+          <button id="retry-btn" type="button" class="refresh-btn">
+            حاول مرة ثانية
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>احتفظ بهذي الصفحة مفتوحة لمتابعة حالة طلبك لحظة بلحظة</p>
+      </footer>
+    </main>
+
+    <!-- ملف الإعدادات المحلي (إذا غير موجود تظهر رسالة واضحة) -->
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
