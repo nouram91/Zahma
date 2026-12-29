@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FBF8F3" />
+    <title>زحمة — لوحة الكاشير</title>
+    <link rel="stylesheet" href="./cashier.css" />
+  </head>
+  <body>
+    <!-- شاشة عدم توفر الإعدادات -->
+    <main id="setup-screen" class="centered-page hidden">
+      <div class="auth-card">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">ز</span>
+          <span class="brand-name">زحمة</span>
+        </div>
+        <h1 class="auth-title">لوحة الكاشير تحتاج إعداد</h1>
+        <p class="auth-subtitle">
+          يلزم وجود ملف <code>web/config.js</code> فيه رابط مشروع Supabase والمفتاح العام (<code>publishable</code>) فقط.
+          لا تحط أبداً مفتاح <code>service_role</code> هنا.
+        </p>
+      </div>
+    </main>
+
+    <!-- شاشة تسجيل دخول الكاشير -->
+    <main id="login-screen" class="centered-page hidden">
+      <div class="brand-vertical">
+        <span class="brand-mark brand-mark-lg" aria-hidden="true">ز</span>
+        <h1 class="brand-title">زحمة</h1>
+        <p class="brand-subtitle">دخول الكاشير</p>
+      </div>
+
+      <form id="login-form" class="auth-card" novalidate>
+        <div id="login-offline" class="banner banner-warning hidden" role="status">
+          انقطع الاتصال بالإنترنت — ما تقدر تسجل دخول بدون نت.
+        </div>
+
+        <div class="field">
+          <label for="email-input">البريد الإلكتروني</label>
+          <input
+            id="email-input"
+            type="email"
+            dir="ltr"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="cashier@example.com"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="password-input">كلمة المرور</label>
+          <div class="password-wrap">
+            <input
+              id="password-input"
+              type="password"
+              dir="ltr"
+              autocomplete="current-password"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="••••••••"
+              required
+            />
+            <button
+              id="toggle-password-btn"
+              type="button"
+              class="icon-ghost-btn"
+              aria-label="إظهار كلمة المرور"
+            >
+              إظهار
+            </button>
+          </div>
+        </div>
+
+        <div id="login-error" class="banner banner-danger hidden" role="alert"></div>
+
+        <button id="login-submit-btn" type="submit" class="primary-btn">
+          تسجيل الدخول
+        </button>
+
+        <p class="auth-note">
+          محد يقدر ينشئ أو يعدّل الطلبات بدون تسجيل دخول الكاشير.
+        </p>
+      </form>
+    </main>
+
+    <!-- لوحة الكاشير الرئيسية -->
+    <div id="dashboard-screen" class="dashboard hidden">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">ز</span>
+          <div>
+            <div class="brand-name-sm">زحمة</div>
+            <div id="today-date" class="today-date">بتوقيت الرياض</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="connection-pill" class="conn-pill is-online">
+            <span class="conn-dot" aria-hidden="true"></span>
+            <span id="connection-text">متصل</span>
+          </span>
+
+          <button id="refresh-orders-btn" type="button" class="chip-btn" aria-label="تحديث الطلبات">
+            تحديث
+          </button>
+
+          <button id="logout-btn" type="button" class="chip-btn">
+            خروج
+          </button>
+        </div>
+      </header>
+
+      <main class="container">
+        <div id="offline-banner" class="banner banner-danger hidden" role="status">
+          انقطع الاتصال بالإنترنت. ما راح ننشئ طلبات أو نعرض QR لين يرجع النت.
+        </div>
+
+        <div id="dashboard-error" class="banner banner-danger banner-dismissible hidden" role="alert">
+          <span id="dashboard-error-text"></span>
+          <button id="dismiss-error-btn" type="button" class="dismiss-btn" aria-label="إغلاق">×</button>
+        </div>
+
+        <section class="hero-grid">
+          <button id="next-order-btn" type="button" class="next-btn">
+            <div class="next-btn-main">
+              <span class="next-plus" aria-hidden="true">+</span>
+              <div>
+                <div id="next-btn-title" class="next-title">التالي</div>
+                <div class="next-subtitle">ينشئ رقم جديد اليوم ويعرض QR للعميل</div>
+              </div>
+            </div>
+            <span class="next-qr-badge" aria-hidden="true">QR</span>
+          </button>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-head">
+                <span class="dot dot-preparing" aria-hidden="true"></span>
+                <span>قيد التحضير</span>
+              </div>
+              <div id="stat-preparing" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-head">
+                <span class="dot dot-ready" aria-hidden="true"></span>
+                <span>جاهز</span>
+              </div>
+              <div id="stat-ready" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-head">
+                <span class="dot dot-delivered" aria-hidden="true"></span>
+                <span>تم التسليم</span>
+              </div>
+              <div id="stat-delivered" class="stat-value">0</div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="filters" aria-label="تصفية الطلبات">
+          <button type="button" class="filter-pill is-active" data-filter="all">الكل</button>
+          <button type="button" class="filter-pill" data-filter="preparing">قيد التحضير</button>
+          <button type="button" class="filter-pill" data-filter="ready">جاهز</button>
+          <button type="button" class="filter-pill" data-filter="delivered">تم التسليم</button>
+        </nav>
+
+        <section id="orders-loading" class="empty-card hidden">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>جاري تحميل طلبات اليوم...</p>
+        </section>
+
+        <section id="orders-empty" class="empty-card hidden">
+          <h2 id="empty-title">ما فيه طلبات اليوم بعد</h2>
+          <p id="empty-subtitle">اضغط زر «التالي» فوق عشان تنشئ أول طلب لليوم.</p>
+        </section>
+
+        <section id="orders-grid" class="orders-grid" aria-live="polite"></section>
+      </main>
+
+      <!-- شريط التراجع -->
+      <div id="undo-bar" class="undo-bar hidden" role="status">
+        <span id="undo-text"></span>
+        <div class="undo-actions">
+          <button id="undo-btn" type="button" class="undo-action-btn">تراجع</button>
+          <button id="undo-dismiss-btn" type="button" class="undo-close-btn" aria-label="إغلاق التراجع">×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- نافذة عرض QR الكبيرة -->
+    <div id="qr-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qr-order-number">
+      <div class="modal-card">
+        <div class="modal-header">
+          <button id="qr-close-btn" type="button" class="chip-btn">إغلاق</button>
+        </div>
+
+        <p class="order-label">رقم الطلب</p>
+        <div id="qr-order-number" class="qr-number">#1</div>
+        <div id="qr-status-badge" class="status-badge status-preparing">
+          <span class="dot dot-preparing" aria-hidden="true"></span>
+          <span id="qr-status-text">قيد التحضير</span>
+        </div>
+
+        <div class="qr-box">
+          <canvas id="qr-canvas" width="320" height="320" aria-label="رمز QR للطلب"></canvas>
+        </div>
+
+        <p class="qr-hint">خلّ العميل يمسح الرمز لمتابعة حالة طلبه تلقائياً</p>
+
+        <div class="modal-actions">
+          <button id="qr-copy-btn" type="button" class="chip-btn chip-btn-lg">نسخ الرابط</button>
+          <a id="qr-open-link" class="primary-link-btn" href="#" target="_blank" rel="noopener noreferrer">
+            فتح صفحة العميل
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./qrcode-mini.js"></script>
+    <script src="./cashier.js"></script>
+  </body>
+</html>
