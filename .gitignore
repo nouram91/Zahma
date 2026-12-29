@@ -60,3 +60,15 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Secrets & local configuration (never commit real keys!)
+.DS_Store
+.env
+.env.*
+Secrets.xcconfig
+*.xcconfig.local
+.Zahma/Zahma/Config.plist
+Zahma/Config.plist
+web/config.js
+*.local.plist
+*.local.js

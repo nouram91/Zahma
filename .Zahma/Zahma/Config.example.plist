@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- انسخ هذا الملف باسم Config.plist داخل نفس المجلد (.Zahma/Zahma/Config.plist) -->
+	<!-- لا ترفع Config.plist على GitHub — هو محمي داخل .gitignore -->
+	<!-- لا تحط هنا أبداً مفتاح service_role أو secret key! فقط المفتاح العام anon/publishable -->
+	<key>SUPABASE_URL</key>
+	<string>https://YOUR_PROJECT_REF.supabase.co</string>
+	<key>SUPABASE_ANON_KEY</key>
+	<string>YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY</string>
+	<key>ORDER_PAGE_BASE_URL</key>
+	<string>https://nouram91.github.io/Zahma/</string>
+</dict>
+</plist>
